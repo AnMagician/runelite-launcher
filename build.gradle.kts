@@ -70,7 +70,7 @@ tasks.withType<AbstractArchiveTask>().configureEach {
 }
 
 sourceSets.create("java8") {
-    java.srcDir("src/main/java8")
+    java.srcDirs("src/main/java8")
 }
 
 tasks.jar {
@@ -90,13 +90,13 @@ tasks {
             val props = if (project.findProperty("RUNELITE_BUILD") as? String == "runelite")
                 arrayOf(
                     "runelite_net" to "project-pk.com",
-                    "runelite_128" to "New_Discord_Avatar.gif",
-                    "runelite_splash" to "New_Discord_Avatar.gif"
+                    "runelite_128" to "runelite_128.png",
+                    "runelite_splash" to "runelite_128.png"
                 )
             else arrayOf(
                 "runelite_net" to "project-pk.com",
-                "runelite_128" to "New_Discord_Avatar.gif",
-                "runelite_splash" to "New_Discord_Avatar.gif"
+                "runelite_128" to "runelite_128.png",
+                "runelite_splash" to "runelite_128.png"
             )
             expand(
                 "project" to project,

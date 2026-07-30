@@ -90,12 +90,12 @@ tasks {
             val props = if (project.findProperty("RUNELITE_BUILD") as? String == "runelite")
                 arrayOf(
                     "runelite_net" to "project-pk.com",
-                    "runelite_128" to "runelite_128.png",
+                    "runelite_128" to "New_Discord_Avatar.gif",
                     "runelite_splash" to "New_Discord_Avatar.gif"
                 )
             else arrayOf(
                 "runelite_net" to "project-pk.com",
-                "runelite_128" to "runelite_128.png",
+                "runelite_128" to "New_Discord_Avatar.gif",
                 "runelite_splash" to "New_Discord_Avatar.gif"
             )
             expand(

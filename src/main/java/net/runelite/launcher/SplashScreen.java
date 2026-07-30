@@ -37,6 +37,7 @@ import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
+import java.net.URL;
 
 @Slf4j
 public class SplashScreen extends JFrame implements ActionListener {
@@ -73,12 +74,18 @@ public class SplashScreen extends JFrame implements ActionListener {
 
         Font font = new Font(Font.DIALOG, Font.PLAIN, 12);
 
-        BufferedImage logo;
-        try (var in = SplashScreen.class.getResourceAsStream(LauncherProperties.getRuneLiteSplash())) {
-            log.warn("in: " + in);
-            logo = ImageIO.read(in);
-        }
-        JLabel logoLabel = new JLabel(new ImageIcon(logo));
+//        BufferedImage logo;
+//        try (var in = SplashScreen.class.getResourceAsStream(LauncherProperties.getRuneLiteSplash())) {
+//            log.warn("in: " + in);
+//            logo = ImageIO.read(in);
+//        }
+//        JLabel logoLabel = new JLabel(new ImageIcon(logo));
+//        pane.add(logoLabel);
+//        logoLabel.setBounds(0, 0, WIDTH, WIDTH);
+
+        URL gif = SplashScreen.class.getResource(LauncherProperties.getRuneLiteSplash());
+
+        JLabel logoLabel = new JLabel(new ImageIcon(gif));
         pane.add(logoLabel);
         logoLabel.setBounds(0, 0, WIDTH, WIDTH);
 

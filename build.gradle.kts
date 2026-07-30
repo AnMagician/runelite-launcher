@@ -70,7 +70,7 @@ tasks.withType<AbstractArchiveTask>().configureEach {
 }
 
 sourceSets.create("java8") {
-    java.srcDirs("src/main/java8")
+    java.srcDir("src/main/java8")
 }
 
 tasks.jar {
@@ -91,12 +91,12 @@ tasks {
                 arrayOf(
                     "runelite_net" to "project-pk.com",
                     "runelite_128" to "runelite_128.png",
-                    "runelite_splash" to "runelite_128.png"
+                    "runelite_splash" to "New_Discord_Avatar.gif"
                 )
             else arrayOf(
                 "runelite_net" to "project-pk.com",
                 "runelite_128" to "runelite_128.png",
-                "runelite_splash" to "runelite_128.png"
+                "runelite_splash" to "New_Discord_Avatar.gif"
             )
             expand(
                 "project" to project,

@@ -82,6 +82,8 @@ public class SplashScreen extends JFrame implements ActionListener {
         pane.add(logoLabel);
         logoLabel.setBounds(0, 0, WIDTH, WIDTH);
 
+        System.out.println("here drawing splash screen");
+
         int y = WIDTH;
 
         // white colour is top text

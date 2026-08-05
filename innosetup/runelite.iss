@@ -1,10 +1,10 @@
 [Setup]
-AppName=Project-PK Launcher
+AppName=Project-PK-Beta Launcher
 AppPublisher=RuneLite
-UninstallDisplayName=Project-PK
+UninstallDisplayName=Project-PK-Beta
 AppVersion=${project.version}
 AppSupportURL=https://project-pk.com
-DefaultDirName={localappdata}\Project-PK
+DefaultDirName={localappdata}\Project-PK-Beta
 
 ; ~30 mb for the repo the launcher downloads
 ExtraDiskSpaceRequired=30000000
@@ -13,20 +13,20 @@ PrivilegesRequired=lowest
 
 WizardSmallImageFile=${project.projectDir}/innosetup/icon_128.bmp
 SetupIconFile=${project.projectDir}/innosetup/favicon.ico
-UninstallDisplayIcon={app}\Project-PK.exe
+UninstallDisplayIcon={app}\Project-PK-Beta.exe
 
 Compression=lzma2
 SolidCompression=yes
 
 OutputDir=${project.projectDir}
-OutputBaseFilename=Project-PK-Setup
+OutputBaseFilename=Project-PK-Beta-Setup
 
 [Tasks]
 Name: DesktopIcon; Description: "Create a &desktop icon";
 
 [Files]
-Source: "${project.projectDir}\build\win-x64\Project-PK.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "${project.projectDir}\build\win-x64\Project-PK.jar"; DestDir: "{app}"
+Source: "${project.projectDir}\build\win-x64\Project-PK-Beta.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "${project.projectDir}\build\win-x64\Project-PK-Beta.jar"; DestDir: "{app}"
 Source: "${project.projectDir}\build\win-x64\launcher_amd64.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "${project.projectDir}\build\win-x64\config.json"; DestDir: "{app}"
 Source: "${project.projectDir}\build\win-x64\jre\*"; DestDir: "{app}\jre"; Flags: recursesubdirs

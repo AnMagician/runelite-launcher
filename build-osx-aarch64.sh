@@ -2,11 +2,11 @@
 
 set -e
 
-APPBASE="build/macos-aarch64/Project-PK.app"
+APPBASE="build/macos-aarch64/Project-PK-Beta.app"
 
 build() {
     echo Launcher sha256sum
-    shasum -a 256 build/libs/Project-PK.jar
+    shasum -a 256 build/libs/Project-PK-Beta.jar
 
     pushd native
     cmake -DCMAKE_OSX_ARCHITECTURES=arm64 -B build-aarch64 .
@@ -26,8 +26,8 @@ build() {
 
     mkdir -p $APPBASE/Contents/{MacOS,Resources}
 
-    cp native/build-aarch64/src/Project-PK $APPBASE/Contents/MacOS/
-    cp build/libs/Project-PK.jar $APPBASE/Contents/Resources/
+    cp native/build-aarch64/src/Project-PK-Beta $APPBASE/Contents/MacOS/
+    cp build/libs/Project-PK-Beta.jar $APPBASE/Contents/Resources/
     cp packr/macos-aarch64-config.json $APPBASE/Contents/Resources/config.json
     cp build/filtered-resources/Info.plist $APPBASE/Contents/
     cp osx/runelite.icns $APPBASE/Contents/Resources/icons.icns
@@ -38,10 +38,10 @@ build() {
 
     echo Setting world execute permissions on Project-PK
     pushd $APPBASE
-    chmod g+x,o+x Contents/MacOS/Project-PK
+    chmod g+x,o+x Contents/MacOS/Project-PK-Beta
     popd
 
-    otool -l $APPBASE/Contents/MacOS/Project-PK
+    otool -l $APPBASE/Contents/MacOS/Project-PK-Beta
 }
 
 dmg() {
@@ -50,24 +50,24 @@ dmg() {
 
     # create-dmg exits with an error code due to no code signing, but is still okay
     create-dmg $APPBASE . || true
-    mv Project-PK\ *.dmg Project-PK-aarch64.dmg
+    mv Project-PK-Beta\ *.dmg Project-PK-Beta-aarch64.dmg
 
     # dump for CI
-    hdiutil imageinfo Project-PK-aarch64.dmg
+    hdiutil imageinfo Project-PK-Beta-aarch64.dmg
 
-    if ! hdiutil imageinfo Project-PK-aarch64.dmg | grep -q "Format: ULFO" ; then
+    if ! hdiutil imageinfo Project-PK-Beta-aarch64.dmg | grep -q "Format: ULFO" ; then
         echo Format of dmg is not ULFO
         exit 1
     fi
 
-    if ! hdiutil imageinfo Project-PK-aarch64.dmg | grep -q "Apple_HFS" ; then
+    if ! hdiutil imageinfo Project-PK-Beta-aarch64.dmg | grep -q "Apple_HFS" ; then
         echo Filesystem of dmg is not Apple_HFS
         exit 1
     fi
 
     # Notarize app
-    if xcrun notarytool submit Project-PK-aarch64.dmg --wait --keychain-profile "AC_PASSWORD" ; then
-        xcrun stapler staple Project-PK-aarch64.dmg
+    if xcrun notarytool submit Project-PK-Beta-aarch64.dmg --wait --keychain-profile "AC_PASSWORD" ; then
+        xcrun stapler staple Project-PK-Beta-aarch64.dmg
     fi
 }
 

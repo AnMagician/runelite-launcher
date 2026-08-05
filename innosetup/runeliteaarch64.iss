@@ -1,5 +1,5 @@
 [Setup]
-AppName=Project-PK Launcher
+AppName=Project-PK-Beta Launcher
 AppPublisher=Project-PK
 UninstallDisplayName=Project-PK
 AppVersion=${project.version}

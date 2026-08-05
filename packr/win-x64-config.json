@@ -1,6 +1,6 @@
 {
   "classPath": [
-    "Project-PK.jar"
+    "Project-PK-Beta.jar"
   ],
   "mainClass": "net.runelite.launcher.Launcher",
   "vmArgs": [

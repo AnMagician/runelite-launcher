@@ -33,20 +33,20 @@ Source: "${project.projectDir}\build\win-x64\jre\*"; DestDir: "{app}\jre"; Flags
 
 [Icons]
 ; start menu
-Name: "{userprograms}\Project-PK\Project-PK"; Filename: "{app}\Project-PK.exe"
-Name: "{userprograms}\Project-PK\Project-PK (configure)"; Filename: "{app}\Project-PK.exe"; Parameters: "--configure"
-Name: "{userprograms}\Project-PK\Project-PK (safe mode)"; Filename: "{app}\Project-PK.exe"; Parameters: "--safe-mode"
-Name: "{userdesktop}\Project-PK"; Filename: "{app}\Project-PK.exe"; Tasks: DesktopIcon
+Name: "{userprograms}\Project-PK-Beta\Project-PK-Beta"; Filename: "{app}\Project-PK-Beta.exe"
+Name: "{userprograms}\Project-PK-Beta\Project-PK-Beta (configure)"; Filename: "{app}\Project-PK-Beta.exe"; Parameters: "--configure"
+Name: "{userprograms}\Project-PK-Beta\Project-PK-Beta (safe mode)"; Filename: "{app}\Project-PK-Beta.exe"; Parameters: "--safe-mode"
+Name: "{userdesktop}\Project-PK-Beta"; Filename: "{app}\Project-PK-Beta.exe"; Tasks: DesktopIcon
 
 [Run]
-Filename: "{app}\Project-PK.exe"; Parameters: "--postinstall"; Flags: nowait
-Filename: "{app}\Project-PK.exe"; Description: "&Open Project-PK"; Flags: postinstall skipifsilent nowait
+Filename: "{app}\Project-PK-Beta.exe"; Parameters: "--postinstall"; Flags: nowait
+Filename: "{app}\Project-PK-Beta.exe"; Description: "&Open Project-PK-Beta"; Flags: postinstall skipifsilent nowait
 
 [InstallDelete]
 ; Delete the old jvm so it doesn't try to load old stuff with the new vm and crash
 Type: filesandordirs; Name: "{app}\jre"
 ; previous shortcut
-Type: files; Name: "{userprograms}\Project-PK.lnk"
+Type: files; Name: "{userprograms}\Project-PK-Beta.lnk"
 
 [UninstallDelete]
 Type: filesandordirs; Name: "{%USERPROFILE}\.project-pk\repository2"
@@ -58,7 +58,7 @@ Root: HKCU; Subkey: "Software\Classes\runelite-jav"; ValueType: string; ValueNam
 Root: HKCU; Subkey: "Software\Classes\runelite-jav"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\runelite-jav\shell"; Flags: uninsdeletekey
 Root: HKCU; Subkey: "Software\Classes\runelite-jav\shell\open"; Flags: uninsdeletekey
-Root: HKCU; Subkey: "Software\Classes\runelite-jav\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Project-PK.exe"" ""%1"""; Flags: uninsdeletekey
+Root: HKCU; Subkey: "Software\Classes\runelite-jav\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\Project-PK-Beta.exe"" ""%1"""; Flags: uninsdeletekey
 
 [Code]
 #include "upgrade.pas"

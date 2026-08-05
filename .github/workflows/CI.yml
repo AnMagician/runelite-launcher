@@ -87,7 +87,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: jar
-          path: build/libs/Project-PK.jar
+          path: build/libs/Project-PK-Beta.jar
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
@@ -96,8 +96,8 @@ jobs:
             appimagetool-x86_64.AppImage
             runtime-x86_64
             runtime-aarch64
-            Project-PK.AppImage
-            Project-PK-aarch64.AppImage
+            Project-PK-Beta.AppImage
+            Project-PK-Beta-aarch64.AppImage
           if-no-files-found: error
   macos:
     runs-on: macos-15-intel
@@ -132,13 +132,13 @@ jobs:
         run: ./build-osx-aarch64.sh --build --dmg
       # tar app to keep permissions correct
       - name: tar app
-        run: tar -cf app.tar build/macos-x64/Project-PK.app build/macos-aarch64/Project-PK.app build-osx-x64.sh build-osx-aarch64.sh osx/signing.entitlements
+        run: tar -cf app.tar build/macos-x64/Project-PK-Beta.app build/macos-aarch64/Project-PK-Beta.app build-osx-x64.sh build-osx-aarch64.sh osx/signing.entitlements
       - uses: actions/upload-artifact@v4
         with:
           name: macos-dmg
           path: |
-            Project-PK-x64.dmg
-            Project-PK-aarch64.dmg
+            Project-PK-Beta-x64.dmg
+            Project-PK-Beta-aarch64.dmg
           if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
